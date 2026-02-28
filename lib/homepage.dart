@@ -12,16 +12,24 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   bool isRunning = false;
+  bool isLocked = false; 
   Timer? _timer;
   int seconds = 0;
+  int stoppedSeconds = 0;
+  int get minutes => seconds ~/ 60;
 
-  int stoppedSeconds = 0;  
 
   void startTimer() {
+    isLocked = true; 
+
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (mounted) {
         setState(() {
           seconds++;
+         
+          if (minutes >= 2) {
+            isLocked = false;
+          }
         });
       }
     });
@@ -31,9 +39,10 @@ class _HomePageState extends State<HomePage> {
     _timer?.cancel();
 
     setState(() {
-      stoppedSeconds = seconds; 
+      stoppedSeconds = seconds;
       seconds = 0;
       isRunning = false;
+      isLocked = false; 
     });
   }
 
@@ -67,17 +76,19 @@ class _HomePageState extends State<HomePage> {
                 Switch(
                   activeThumbColor: Colors.green,
                   value: isRunning,
-                  onChanged: (val) {
-                    setState(() {
-                      isRunning = val;
-                    });
+                  onChanged: isLocked
+                      ? null 
+                      : (val) {
+                          setState(() {
+                            isRunning = val;
+                          });
 
-                    if (isRunning) {
-                      startTimer();
-                    } else {
-                      stopTimer();
-                    }
-                  },
+                          if (isRunning) {
+                            startTimer();
+                          } else {
+                            stopTimer();
+                          }
+                        },
                 ),
 
                 Text(
@@ -94,15 +105,15 @@ class _HomePageState extends State<HomePage> {
             const SizedBox(height: 100),
 
             Center(
-             child: Text(
+              child: Text(
                 "User Name: ${widget.userName}",
-             style: const TextStyle(
-               fontSize: 18,
-               fontWeight: FontWeight.bold,
-               color: Colors.blueGrey,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.blueGrey,
                 ),
               ),
-           ),
+            ),
 
             const Spacer(),
 
