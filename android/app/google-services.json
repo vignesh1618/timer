@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "48306217419",
+    "project_id": "toggle-29dc0",
+    "storage_bucket": "toggle-29dc0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:48306217419:android:18dea0e0c1bebf2bcf164e",
+        "android_client_info": {
+          "package_name": "com.example.toggle"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCssEnMGiQ52R-scW3D96hReD8y_3IxVhc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
